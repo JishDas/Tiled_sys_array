@@ -16,11 +16,11 @@ module tb_sysArr;
 
     // Instantiate the Unit Under Test (UUT)
     top_sysArr dut (
-        .ap_start(ap_start), 
+        .g_ap_start(ap_start), 
         .instrn(instrn), 
         .clk(clk), 
         .rst(rst), 
-        .ap_done(ap_done)
+        .g_ap_done(ap_done)
     );
 
     always #5 clk = !clk;
@@ -37,10 +37,10 @@ module tb_sysArr;
          // --- Load Memories ---
         // Using hierarchical path to access the DUT's internal memory
         $display("TIME: %0t: Loading mem_a.hex into DUT memA...", $time);
-        $readmemh("../golden_ref/mem_a.hex", dut.memA);
+        $readmemh("../golden_ref/mem_a.hex", dut.dut.memA);
 
         $display("TIME: %0t: Loading mem_b.hex into DUT memB...", $time);
-        $readmemh("../golden_ref/mem_b.hex", dut.memB);
+        $readmemh("../golden_ref/mem_b.hex", dut.dut.memB);
 
         // #10;
         // $display("--- VERIFICATION: Printing first 4 elements of memB ---");
@@ -81,7 +81,7 @@ module tb_sysArr;
         for (k = 0; k < 16; k = k + 1) begin
             // %h prints hex, %d prints decimal. 
             // We use hierarchical access: tb_top_sysArr.dut.memA
-            $display("memC[%0d] = Hex: %h", k, dut.memC[k]);
+            $display("memC[%0d] = Hex: %h", k, dut.dut.memC[k]);
         end
         $display("-------------------------------------------------------");
 
@@ -89,7 +89,7 @@ module tb_sysArr;
 
         // --- Dump Output Memory ---
         $display("TIME: %0t: Writing DUT memC to mem_c_out.hex...", $time);
-        $writememh("memC.hex", dut.memC);
+        $writememh("memC.hex", dut.dut.memC);
 
 
         $display("--- Simulation Finished ---");
