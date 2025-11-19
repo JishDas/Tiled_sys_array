@@ -189,9 +189,7 @@ localparam signed [15:0] MAX_NEG = 16'h8000; // -32768
 localparam F_BITS = 15;
 
 wire signed [31:0]  raw_product;
-assign raw_product = a * b; // Q30 format
-wire [31 - (F_BITS + 15) : 0] check_bits;
-assign check_bits = raw_product[31 : F_BITS + 15];
+assign raw_product = a * b; // Q30 formats
 
 always @(*) begin
        if (check_bits == 2'd0) begin

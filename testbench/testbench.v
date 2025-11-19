@@ -42,13 +42,15 @@ module tb_sysArr;
         $display("TIME: %0t: Loading mem_b.hex into DUT memB...", $time);
         $readmemh("../golden_ref/mem_b.hex", dut.dut.memB);
 
-        // #10;
-        // $display("--- VERIFICATION: Printing first 4 elements of memB ---");
-        // for (k = 0; k < 16; k = k + 1) begin
-        //     // %h prints hex, %d prints decimal. 
-        //     // We use hierarchical access: tb_top_sysArr.dut.memA
-        //     $display("memB[%0d] = Hex: %h | Dec: %d", k, dut.memB[k], dut.memB[k]);
-        // end
+        #10;
+        $display("--- VERIFICATION: Printing first 4 elements of memA ---");
+        for (k = 0; k < 4; k = k + 1) begin
+            $display("memA[%0d] = Hex: %h | Dec: %d", k, dut.dut.memA[k], dut.dut.memA[k]);
+        end
+        $display("--- VERIFICATION: Printing first 4 elements of memB ---");
+        for (k = 0; k < 4; k = k + 1) begin
+            $display("memB[%0d] = Hex: %h | Dec: %d", k, dut.dut.memB[k], dut.dut.memB[k]);
+        end
         $display("-------------------------------------------------------");
     end
 
@@ -58,7 +60,7 @@ module tb_sysArr;
         clk = 1'b0;
         rst = 1'b1;
         ap_start = 1'b0;
-        instrn = 5'd1; 
+        instrn = 5'd4; 
         
         // --- Apply Reset ---
         @(negedge clk);
