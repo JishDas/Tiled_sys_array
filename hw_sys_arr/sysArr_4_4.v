@@ -14,21 +14,20 @@ module sysArr_4_4 (
 
 );
 
-reg signed [15:0]memA[0:15];    // mem_bufA
+reg signed [15:0]memA[0:31];    // mem_bufA
 reg [3:0]nxtLineA;      // next line to ld from A
-reg signed [15:0]memB[0:15];    // mem_bufB
-reg signed [15:0]memC[0:15];    // mum_bufC
+reg signed [15:0]memB[0:31];    // mem_bufB
+reg signed [15:0]memC[0:63];    // mum_bufC
 reg signed [63:0]ip_vecA;
 reg signed [63:0]ip_vecB;
 reg signed [63:0]op_vec;
 wire st_ldA, st_ldB, st_acC;
 reg [2:0]counterB, counterC;
-wire [3:0]offsetC;
 
 PE_Arr pe_arr (.ipA(ip_vecA), .ipB(ip_vecB), .op(op_vec), .rst(rst), .clk(clk), .ap_start(ap_start)); 
 memController control(.ap_start(ap_start), .ap_done(ap_done), .clk(clk), .rst(rst), .instrn(instrn), .st_ldA(st_ldA), .st_ldB(st_ldB), .st_acC(st_acC));
 
-assign offsetC = offsetB*16+offsetA*k_factor*16;   // offsetB*blksize+offsetA*rowsize
+// assign offsetC = (offsetA*k_factor+i)*k_factor*4+ (offsetB*4+j);   // offsetB*blksize+offsetA*rowsize
 always @(posedge clk) begin
 
     if(rst) begin
@@ -51,99 +50,110 @@ always @(posedge clk) begin
     if(st_ldB) begin
         case(counterB)
             3'd0 : begin
-                ip_vecB[15:0]   <= memB[0+offsetB*16];
+                ip_vecB[15:0]   <= memB[offsetB*4];
                 ip_vecB[31:16]  <= 0;
                 ip_vecB[47:32]  <= 0;
                 ip_vecB[63:48]  <= 0;
             end
 
             3'd1 : begin
-                ip_vecB[15:0]   <= memB[1+offsetB*16];
-                ip_vecB[31:16]  <= memB[4+offsetB*16];
+                ip_vecB[15:0]   <= memB[offsetB*4+1];
+                ip_vecB[31:16]  <= memB[1*k_factor*4+offsetB*4+0];
                 ip_vecB[47:32]  <= 0;
                 ip_vecB[63:48]  <= 0;
             end
 
             3'd2 : begin
-                ip_vecB[15:0]   <= memB[2+offsetB*16];
-                ip_vecB[31:16]  <= memB[5+offsetB*16];
-                ip_vecB[47:32]  <= memB[8+offsetB*16];
+                ip_vecB[15:0]   <= memB[offsetB*4+2];
+                ip_vecB[31:16]  <= memB[1*k_factor*4+offsetB*4+1];
+                ip_vecB[47:32]  <= memB[2*k_factor*4+offsetB*4+0];
                 ip_vecB[63:48]  <= 0;
             end
 
             3'd3 : begin
-                ip_vecB[15:0]   <= memB[3+offsetB*16];
-                ip_vecB[31:16]  <= memB[6+offsetB*16];
-                ip_vecB[47:32]  <= memB[9+offsetB*16];
-                ip_vecB[63:48]  <= memB[12+offsetB*16];
+                ip_vecB[15:0]   <= memB[offsetB*4+3];
+                ip_vecB[31:16]  <= memB[1*k_factor*4+offsetB*4+2];
+                ip_vecB[47:32]  <= memB[2*k_factor*4+offsetB*4+1];
+                ip_vecB[63:48]  <= memB[3*k_factor*4+offsetB*4+0];
             end
 
             3'd4 : begin
                 ip_vecB[15:0]   <= 0;
-                ip_vecB[31:16]  <= memB[7+offsetB*16];
-                ip_vecB[47:32]  <= memB[10+offsetB*16];
-                ip_vecB[63:48]  <= memB[13+offsetB*16];
+                ip_vecB[31:16]  <= memB[1*k_factor*4+offsetB*4+3];
+                ip_vecB[47:32]  <= memB[2*k_factor*4+offsetB*4+2];
+                ip_vecB[63:48]  <= memB[3*k_factor*4+offsetB*4+1];
             end
 
             3'd5 : begin
                 ip_vecB[15:0]   <= 0;
                 ip_vecB[31:16]  <= 0;
-                ip_vecB[47:32]  <= memB[11+offsetB*16];
-                ip_vecB[63:48]  <= memB[14+offsetB*16];
+                ip_vecB[47:32]  <= memB[2*k_factor*4+offsetB*4+3];
+                ip_vecB[63:48]  <= memB[3*k_factor*4+offsetB*4+2];
             end
 
             3'd6 : begin
                 ip_vecB[15:0]   <= 0;
                 ip_vecB[31:16]  <= 0;
                 ip_vecB[47:32]  <= 0;
-                ip_vecB[63:48]  <= memB[15+offsetB*16];
+                ip_vecB[63:48]  <= memB[3*k_factor*4+offsetB*4+3];
             end
         endcase
         counterB <= counterB+1;
     end
 
     if(st_acC) begin
-
+        counterC <= counterC-1;
         case(counterC)
             3'd6 : begin
-                memC[0+offsetC]     <= op_vec[15:0];
+                memC[(offsetA*4+0)*k_factor*4+ (offsetB*4+0)]     <= op_vec[15:0];
             end
 
             3'd5 : begin
-                memC[1+offsetC]     <= op_vec[15:0];
-                memC[4+offsetC]     <= op_vec[31:16];
+                memC[(offsetA*4+0)*k_factor*4+ (offsetB*4+1)]     <= op_vec[15:0];
+                // memC[4]     <= op_vec[31:16];
+                memC[(offsetA*4+1)*k_factor*4+ (offsetB*4+0)]     <= op_vec[31:16];
             end
 
             3'd4 : begin
-                memC[2+offsetC]     <= op_vec[15:0];
-                memC[5+offsetC]     <= op_vec[31:16];
-                memC[8+offsetC]     <= op_vec[47:32];
+                memC[(offsetA*4+0)*k_factor*4+ (offsetB*4+2)]     <= op_vec[15:0];
+                // memC[5]     <= op_vec[31:16];
+                memC[(offsetA*4+1)*k_factor*4+ (offsetB*4+1)]     <= op_vec[31:16];
+                // memC[8+offsetC]     <= op_vec[47:32];
+                memC[(offsetA*4+2)*k_factor*4+ (offsetB*4+0)]     <= op_vec[47:32];
             end
 
             3'd3 : begin
-                memC[3+offsetC]     <= op_vec[15:0];
-                memC[6+offsetC]     <= op_vec[31:16];
-                memC[9+offsetC]     <= op_vec[47:32];
-                memC[12+offsetC]    <= op_vec[63:48];
+                memC[(offsetA*4+0)*k_factor*4+ (offsetB*4+3)]     <= op_vec[15:0];
+                // memC[6]     <= op_vec[31:16];
+                memC[(offsetA*4+1)*k_factor*4+ (offsetB*4+2)]     <= op_vec[31:16];
+                // memC[9+offsetC]     <= op_vec[47:32];
+                memC[(offsetA*4+2)*k_factor*4+ (offsetB*4+1)]     <= op_vec[47:32];
+                // memC[12+offsetC]    <= op_vec[63:48];
+                memC[(offsetA*4+3)*k_factor*4+ (offsetB*4+0)]     <= op_vec[63:48];
             end
 
             3'd2 : begin
-                memC[7+offsetC]     <= op_vec[31:16];
-                memC[10+offsetC]    <= op_vec[47:32];
-                memC[13+offsetC]    <= op_vec[63:48];
+                // memC[7]     <= op_vec[31:16];
+                memC[(offsetA*4+1)*k_factor*4+ (offsetB*4+3)]     <= op_vec[31:16];
+                // memC[10+offsetC]    <= op_vec[47:32];
+                memC[(offsetA*4+2)*k_factor*4+ (offsetB*4+2)]     <= op_vec[47:32];
+                // memC[13+offsetC]    <= op_vec[63:48];
+                memC[(offsetA*4+3)*k_factor*4+ (offsetB*4+1)]     <= op_vec[63:48];
             end
 
             3'd1 : begin
-                memC[11+offsetC]    <= op_vec[47:32];
-                memC[14+offsetC]    <= op_vec[63:48];
+                // memC[11+offsetC]    <= op_vec[47:32];
+                memC[(offsetA*4+2)*k_factor*4+ (offsetB*4+3)]     <= op_vec[47:32];
+                // memC[14+offsetC]    <= op_vec[63:48];
+                memC[(offsetA*4+3)*k_factor*4+ (offsetB*4+2)]     <= op_vec[63:48];
             end
 
             3'd0 : begin
-                memC[15+offsetC]    <= op_vec[63:48];
+                // memC[15+offsetC]    <= op_vec[63:48];
+                memC[(offsetA*4+3)*k_factor*4+ (offsetB*4+3)]     <= op_vec[63:48];
             end
 
         endcase
-        counterC = counterC-1;
     end
     
 end

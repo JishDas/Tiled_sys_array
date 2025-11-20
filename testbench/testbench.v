@@ -19,7 +19,7 @@ module tb_sysArr;
         .g_ap_start(ap_start), 
         .instrn(instrn), 
         .clk(clk), 
-        .rst(rst), 
+        .rstG(rst), 
         .g_ap_done(ap_done)
     );
 
@@ -60,7 +60,7 @@ module tb_sysArr;
         clk = 1'b0;
         rst = 1'b1;
         ap_start = 1'b0;
-        instrn = 5'd4; 
+        instrn = 5'd8; 
         
         // --- Apply Reset ---
         @(negedge clk);
@@ -80,7 +80,7 @@ module tb_sysArr;
 
         #10;
         $display("--- VERIFICATION: Printing first 4 elements of memC ---");
-        for (k = 0; k < 16; k = k + 1) begin
+        for (k = 0; k < 64; k = k + 1) begin
             // %h prints hex, %d prints decimal. 
             // We use hierarchical access: tb_top_sysArr.dut.memA
             $display("memC[%0d] = Hex: %h", k, dut.dut.memC[k]);

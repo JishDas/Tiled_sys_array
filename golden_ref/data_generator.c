@@ -71,11 +71,11 @@ void generate_mem_a(const char* filename) {
     
     printf("Generating %s...\n", filename);
     // A1: 4x4
-    write_matrix_data(f, 4, 4);
+    // write_matrix_data(f, 4, 4);
     // A2: 8x4
     write_matrix_data(f, 8, 4);
     // A3: 16x4
-    write_matrix_data(f, 16, 4);
+    // write_matrix_data(f, 16, 4);
     
     fclose(f);
     printf("Successfully generated %s.\n\n", filename);
@@ -94,11 +94,11 @@ void generate_mem_b(const char* filename) {
 
     printf("Generating %s...\n", filename);
     // B1: 4x4
-    write_matrix_data(f, 4, 4);
+    // write_matrix_data(f, 4, 4);
     // B2: 4x8
     write_matrix_data(f, 4, 8);
     // B3: 4x16
-    write_matrix_data(f, 4, 16);
+    // write_matrix_data(f, 4, 16);
     
     fclose(f);
     printf("Successfully generated %s.\n\n", filename);

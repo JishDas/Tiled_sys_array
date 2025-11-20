@@ -56,17 +56,17 @@ if __name__ == "__main__":
     # 1. Load Inputs (Assuming 4x4 relevant data blocks for checking)
     # Adjust '16' to however many columns you actually populated in the hex files
     print("Loading Hex Files...")
-    mat_a = load_mem_file("../golden_ref/mem_a.hex", 4, 4) 
-    mat_b = load_mem_file("../golden_ref/mem_b.hex", 4, 4)
+    mat_a = load_mem_file("../golden_ref/mem_a.hex", 8, 4) 
+    mat_b = load_mem_file("../golden_ref/mem_b.hex", 4, 8)
     
     # 2. Load Simulation Output
-    mat_c_sim = load_mem_file("memC.hex", 4, 4)
+    mat_c_sim = load_mem_file("memC.hex", 8, 8)
 
     # 3. Compute Expected Result (Python Gold Reference)
     # We use a standard Matrix Multiply here. If your systolic array 
     # implements a specific flow (like Output Stationary with A transposed),
     # you may need to swap indices in 'mat_mul_4x4'.
-    mat_c_gold = load_mem_file("../golden_ref/ref_matmul.hex", 4, 4)
+    mat_c_gold = load_mem_file("../golden_ref/ref_matmul.hex", 8, 8)
 
     # 4. Display Results
     print_matrix("Matrix A (Input)", mat_a)

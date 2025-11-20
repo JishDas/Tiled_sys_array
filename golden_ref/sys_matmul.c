@@ -47,7 +47,7 @@ void fixed_point_matmul(FixedArr* arrA, FixedArr* arrB, FixedArr* arrC)
             for(uint8_t k = 0; k < m1; k++){
                 tempA = (int32_t)arrA->arr[i*m1+k];    // Q2.30 format
                 tempB = (int32_t)arrB->arr[k*n2+j];
-                temp_sum += tempA*tempB;
+                temp_sum = temp_sum + tempA*tempB;
             }
             arrC->arr[i*n2+j] = satSum(temp_sum);
         }
@@ -83,7 +83,7 @@ void read_arr(FixedArr* arr, const char* filename, int num_rd){
 
 void write_arr(FixedArr* arr, const char* filename){
 
-   FILE *f = fopen(filename, "a");
+   FILE *f = fopen(filename, "w");
     if (f == NULL) {
         perror("Error opening file for writing");
         exit(1);
@@ -113,9 +113,9 @@ void operate_arr(FixedArr* A, FixedArr* B, FixedArr* C, int dim1, int dim2, int 
     C->arr = (fixed_t*)calloc(dim1*dim3, sizeof(fixed_t));
     
     // printf("Reading arr A\n");
-    read_arr(A, "mem_a.hex", 16);
+    read_arr(A, "mem_a.hex", dim1*dim2);
     // printf("Reading arr B\n");
-    read_arr(B, "mem_b.hex", 16);
+    read_arr(B, "mem_b.hex", dim2*dim3);
     // printf("Doing matmul\n");
     fixed_point_matmul(A, B, C);
     // printf("Writing to arr C\n");
@@ -144,13 +144,13 @@ int main(){
     // }
 
     // 1st op -> 4x4 * 4x4
-    operate_arr(A, B, C, 4, 4, 4, 1);
+    // operate_arr(A, B, C, 4, 4, 4, 1);
 
     // 2nd op -> 8x4 * 4x8
     operate_arr(A, B, C, 8, 4, 8, 2);
 
     // 3rd op -> 16x4 * 4x16
-    operate_arr(A, B, C, 16, 4, 16, 3);
+    // operate_arr(A, B, C, 16, 4, 16, 3);
 
     free(A);
     free(B);

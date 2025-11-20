@@ -37,6 +37,7 @@ always @(posedge clk) begin
         st_ldB  <= 0;
         st_acC  <= 0;
         counter <= 0;
+        ap_done <= 0;
     end
 
     else if(ap_start) begin
@@ -88,7 +89,6 @@ always @(posedge clk) begin
 
             acC : begin
                 if (counter < num_acC) begin
-                    st_acC <= 1;
                     counter <= counter + 1;
                 end
                 else begin
@@ -101,6 +101,7 @@ always @(posedge clk) begin
             
             default: begin
                 next_state <= idle;
+                ap_done    <= 0;
             end
         endcase
     end
