@@ -14,10 +14,10 @@ module sysArr_4_4 (
 
 );
 
-reg signed [15:0]memA[0:31];    // mem_bufA
+reg signed [15:0]memA[0:63];    // mem_bufA
 reg [3:0]nxtLineA;      // next line to ld from A
-reg signed [15:0]memB[0:31];    // mem_bufB
-reg signed [15:0]memC[0:63];    // mum_bufC
+reg signed [15:0]memB[0:63];    // mem_bufB
+reg signed [15:0]memC[0:255];    // mum_bufC
 reg signed [63:0]ip_vecA;
 reg signed [63:0]ip_vecB;
 reg signed [63:0]op_vec;
@@ -27,7 +27,7 @@ reg [2:0]counterB, counterC;
 PE_Arr pe_arr (.ipA(ip_vecA), .ipB(ip_vecB), .op(op_vec), .rst(rst), .clk(clk), .ap_start(ap_start)); 
 memController control(.ap_start(ap_start), .ap_done(ap_done), .clk(clk), .rst(rst), .instrn(instrn), .st_ldA(st_ldA), .st_ldB(st_ldB), .st_acC(st_acC));
 
-// assign offsetC = (offsetA*k_factor+i)*k_factor*4+ (offsetB*4+j);   // offsetB*blksize+offsetA*rowsize
+// assign offsetC = (offsetA*k_factor+i)*k_factor*4+ (offsetB*4+j);
 always @(posedge clk) begin
 
     if(rst) begin

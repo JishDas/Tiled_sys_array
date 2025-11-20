@@ -154,13 +154,6 @@ module adder(
     assign raw_sum = {a[15], a} + {b[15], b}; // Sign-extend inputs to 17 bits
 
     always @(*) begin
-        // 2. Check for Overflow/Underflow
-        
-        // Case: Positive Overflow
-        // If we add two positive numbers and get a result > MAX_POS
-        // (Signed 17-bit result is positive, but bit 16 is 0 and bit 15 is 1?)
-        // Actually simplest check: 
-        // If a,b same sign, and result sign differs -> Overflow.
         
         if (a[15] == 0 && b[15] == 0 && raw_sum[15] == 1) begin
             sum = MAX_POS;

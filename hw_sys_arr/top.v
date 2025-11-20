@@ -12,7 +12,7 @@ wire l_ap_start;
 reg [2:0]k_factor;
 reg next_state;
 reg [2:0]offsetA, offsetB;
-reg [3:0]counter;
+reg [4:0]counter;
 wire rst;
 reg  rstL;
 reg l_ap_st_rst_lag;

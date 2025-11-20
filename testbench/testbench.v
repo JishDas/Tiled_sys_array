@@ -44,11 +44,11 @@ module tb_sysArr;
 
         #10;
         $display("--- VERIFICATION: Printing first 4 elements of memA ---");
-        for (k = 0; k < 4; k = k + 1) begin
+        for (k = 0; k < 64; k = k + 1) begin
             $display("memA[%0d] = Hex: %h | Dec: %d", k, dut.dut.memA[k], dut.dut.memA[k]);
         end
         $display("--- VERIFICATION: Printing first 4 elements of memB ---");
-        for (k = 0; k < 4; k = k + 1) begin
+        for (k = 0; k < 64; k = k + 1) begin
             $display("memB[%0d] = Hex: %h | Dec: %d", k, dut.dut.memB[k], dut.dut.memB[k]);
         end
         $display("-------------------------------------------------------");
@@ -60,7 +60,7 @@ module tb_sysArr;
         clk = 1'b0;
         rst = 1'b1;
         ap_start = 1'b0;
-        instrn = 5'd8; 
+        instrn = 5'd4; 
         
         // --- Apply Reset ---
         @(negedge clk);
@@ -80,7 +80,7 @@ module tb_sysArr;
 
         #10;
         $display("--- VERIFICATION: Printing first 4 elements of memC ---");
-        for (k = 0; k < 64; k = k + 1) begin
+        for (k = 0; k < 255; k = k + 1) begin
             // %h prints hex, %d prints decimal. 
             // We use hierarchical access: tb_top_sysArr.dut.memA
             $display("memC[%0d] = Hex: %h", k, dut.dut.memC[k]);
